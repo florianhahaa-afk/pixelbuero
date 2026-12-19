@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="laborstation-version" content="__LABORSTATION_VERSION__">
+<title>Laborstation · Agenten</title>
+<link rel="stylesheet" href="agenten.css">
+<script src="agenten.js" defer></script>
+</head>
+<body>
+<div id="buehne">
+  <header class="leiste">
+    <nav class="tabs" aria-label="Ansichten">
+      <span class="marke"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M1 22V10h6v12zm9 7V3h6v26zm9-5V8h6v16zm9-5v-6h6v6z"/></svg>LiveView</span>
+      <button type="button" class="tab" data-tab="graph" aria-selected="false"><kbd>1</kbd> Graph</button>
+      <button type="button" class="tab" data-tab="kanban" aria-selected="false"><kbd>2</kbd> Kanban</button>
+      <button type="button" class="tab" data-tab="agenten" aria-selected="false"><kbd>3</kbd> Agenten</button>
+      <button type="button" class="tab" data-tab="buero" aria-selected="false"><kbd>4</kbd> Büro</button>
+      <a class="tab tab-link" href="herbert.html" style="text-decoration:none"><kbd>5</kbd> Herbert</a>
+    </nav>
+    <div class="leiste-rechts">
+      <h1 id="z-warten">Agentenstatus</h1>
+      <span id="verbindung" role="status">Verbinde …</span>
+    </div>
+  </header>
+  <section id="meldungen" aria-label="Hinweise"></section>
+
+  <section id="tab-graph" class="seite" data-tab="graph" aria-label="Notizen-Graph" hidden>
+    <div class="leer" id="graph-leer" hidden></div>
+    <div class="grafen-toolbar">
+      <label for="graph-suche">Suche</label>
+      <input id="graph-suche" type="search" placeholder="Notiz oder Ordner" autocomplete="off">
+      <label for="graph-ordner">Ordner</label>
+      <select id="graph-ordner"><option value="">alle</option></select>
+      <button id="graph-zuruecksetzen" type="button">Übersicht</button>
+      <button id="lichtlauf" aria-pressed="true">Licht: an</button>
+      <span id="graph-stand" class="statuszeile"></span>
+    </div>
+    <div class="grafen-feld">
+      <canvas id="sternstaub" aria-hidden="true"></canvas>
+      <svg id="graph-svg" role="group" aria-label="Sternkarte der Obsidian-Notizen"></svg>
+      <div class="grafen-hilfe">Größe = Verlinkung  ·  Ziehen zum Verschieben  ·  Mausrad zum Zoomen</div>
+      <aside id="knoten-detail" class="knoten-detail" hidden aria-live="polite"></aside>
+    </div>
+    <div id="graph-legend" class="grafen-legend"></div>
+  </section>
+
+  <section id="tab-kanban" class="seite" data-tab="kanban" aria-label="Kanban" hidden>
+    <div class="leer" id="kanban-leer" hidden></div>
+    <div class="kanban-toolbar">
+      <label for="board-waehle">Board</label>
+      <select id="board-waehle"></select>
+      <label class="anzeige"><input type="checkbox" id="nur-laufend"> nur mit Lauf</label>
+      <input id="kanban-suche" type="search" placeholder="Titel oder Bearbeiter" autocomplete="off">
+      <span id="kanban-stand" class="statuszeile"></span>
+    </div>
+    <div id="kanban-bretter" class="kanban-bretter"></div>
+  </section>
+
+  <section id="tab-buero" class="seite" data-tab="buero" aria-label="Büro" hidden>
+    <div class="buero-leiste">
+      <div class="modi"><button id="pixelmodus" aria-pressed="true">Pixelbüro</button><button id="dreid" aria-pressed="false">3D</button></div>
+      <strong id="buero-stand"></strong>
+      <button id="gesten" type="button" aria-pressed="true">Symbolische Bewegung</button>
+      <button id="buero-zurueck" type="button" aria-label="Vorige Plätze">←</button>
+      <span id="buero-seite"></span>
+      <button id="buero-weiter" type="button" aria-label="Weitere Plätze">→</button>
+    </div>
+    <div id="campus" class="pixel"><canvas id="pixelwelt" aria-label="Pixelbüro mit sechs Schreibtischen, Lounge, Teamraum und Wissensraum"></canvas><canvas hidden id="welt" aria-label="Dreidimensionales Büro mit Arbeitsräumen, Innenhof und Lounge"></canvas><div id="plaetze"></div>
+      <div class="kamera"><button id="katalog">Bibliothek</button><button id="pixelgraph">Graph ↗</button><button id="pixelboard">Kanban ↗</button><button id="alles">Übersicht</button><button id="folgen">Folgen</button><button id="drehen" aria-label="Kamera drehen">↻</button><span id="kameratipp">WASD: erkunden · Rad: Zoom</span></div></div>
+    <aside id="buero-detail" tabindex="0" aria-label="Ausgewählte Sitzung"></aside>
+  </section>
+  <template id="tisch">
+    <button class="platz" type="button"><strong class="kuerzen"></strong><span class="signal"></span></button>
+  </template>
+
+  <main id="karten" aria-label="Agentensitzungen">
+    <p class="leer">Daten werden geladen …</p>
+  </main>
+  <section id="kontingente" aria-label="Kontingente"></section>
+  <footer class="fuss">
+    <span id="z-bereit"></span>
+    <span id="seite"></span>
+    <span id="frische"></span>
+    <span id="sync-status" class="sync-status"></span>
+    <button id="ansicht" type="button"><kbd>N</kbd> Nahmodus</button>
+    <a href="index.html"><kbd>Ü</kbd> Übersicht</a>
+  </footer>
+</div>
+<dialog id="buecher" aria-labelledby="regaltitel">
+  <div class="kopf03"><h2 id="regaltitel"><span>03</span> Bibliothek</h2><form method="dialog"><button>Schließen <kbd>Esc</kbd></button></form></div>
+  <p id="lehrstand"></p>
+  <div class="suche03"><input id="modell-suche" type="search" aria-label="Modell oder Port suchen" placeholder="Modell oder Port suchen" autofocus><button id="nur-geladen" aria-pressed="false">Nur geladen</button><output id="treffer"></output></div>
+  <div id="regal" tabindex="0" role="region" aria-label="Lokale Modelle"></div>
+  <small>Mehrere Tags können dieselben Gewichte nutzen. Geladen heißt nicht, dass ein Auftrag läuft.</small>
+</dialog></body>
+</html>
