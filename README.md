@@ -8,6 +8,8 @@ Teil der Laborstation (Kiosk-Dashboard im KI-Labor). Dieses Repo enthält nur di
 
 ![Pixelbüro mit Demo-Daten](docs/screenshot.png)
 
+[Laptop-Kiosk: Sitzungslogik, Statusanzeigen und Schildplatzierung](docs/kiosk.md) – Entwicklungsstand, getrennt von dieser Demo.
+
 ## Schnellstart
 
 ```bash
