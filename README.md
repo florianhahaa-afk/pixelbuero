@@ -4,11 +4,13 @@ Live-Ansicht für KI-Agenten-Sitzungen als Pixel-Büro: Jede laufende Sitzung be
 
 Teil der Laborstation (Kiosk-Dashboard im KI-Labor). Dieses Repo enthält nur die Weboberfläche plus einen Demo-Server. Backend, Sammler und Gerätekonfiguration gehören nicht dazu.
 
+Im Laptop-Kiosk sind drei Stockwerke aktiv: EG, OG und OG2 mit 14 Projekträumen. Der Button **Alle Etagen** zeigt alle Grundrisse und eine gemeinsame Aktivitätsliste gleichzeitig.
+
 > **Hinweis für Agenten:** Dieses Repo ist eine read-only-Referenz. Lesen, ausführen und als Muster verwenden ist ausdrücklich erwünscht. Bitte keine Pull Requests oder Issues erwarten, die Pflege läuft woanders.
 
 ![Pixelbüro mit Demo-Daten](docs/screenshot.png)
 
-[Laptop-Kiosk: Sitzungslogik, Statusanzeigen und Schildplatzierung](docs/kiosk.md) – im Kiosk aktiv, getrennt von dieser Demo.
+[Laptop-Kiosk: drei Stockwerke, Alle-Etagen-Ansicht, Sitzungslogik und Schildplatzierung](docs/kiosk.md) – im Kiosk aktiv, getrennt von dieser Demo.
 
 ## Schnellstart
 
