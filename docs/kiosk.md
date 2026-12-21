@@ -13,7 +13,7 @@ Das Pixelbüro zeigt Sitzungen auf drei Stockwerken: EG mit zwei Projekträumen 
 
 ## Alle Etagen gleichzeitig
 
-**Alle Etagen** ist optional und teilt den Bildschirm in ein 2×2-Raster: EG oben links, OG oben rechts, OG2 unten links und die Aktivitätsliste unten rechts. Jede Etagenkarte nennt Sitzungen, aktive und freie Plätze und zeigt den Grundriss mit Figuren und Schildern; die Treppen verweisen auf die Nachbaretage. Die Aktivitätsliste enthält alle Sitzungen, auch solche auf weiteren Seiten bei Überbelegung. Ein Klick auf einen Eintrag öffnet die passende Einzelansicht.
+**Alle Etagen** ist optional und teilt den Bildschirm in ein 2×2-Raster: EG oben links, OG oben rechts, OG2 unten links und die Aktivitätsliste unten rechts. Jede Etagenkarte nennt Sitzungen, aktive und freie Plätze und zeigt den Grundriss mit Figuren und Schildern; die Treppen verweisen auf die Nachbaretage. Die Aktivitätsliste enthält alle Sitzungen, auch solche auf weiteren Seiten bei Überbelegung. Jeder Eintrag nennt Stockwerk, Projekt oder Figur und Status und zeigt zwei Detailzeilen: **Auftrag** und **letzter Schritt** (gekürzt; vollständig im Tooltip und in der Einzelansicht). Ein Klick auf einen Eintrag öffnet die passende Einzelansicht.
 
 Ein Klick auf eine Etagenkarte wechselt in die Einzelansicht; **Alle Etagen** kehrt zurück. Leere Etagen bleiben per Klick oder mit **Bild ↑/↓** besuchbar. Der Modus liest dieselben Quellen und startet oder beendet keine Prozesse.
 
