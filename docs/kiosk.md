@@ -1,8 +1,8 @@
 # Pixelbüro im Laptop-Kiosk
 
-> **Entwicklungsstand vom 21. Dezember 2026.** Die folgenden Änderungen sind im Browser getestet, aber noch nicht für den Kiosk freigegeben. Sie sind nicht Teil der öffentlichen Demo.
+> **Seit 21. Dezember 2026 im Laptop-Kiosk aktiv.** Die öffentliche Demo bleibt auf ihrem bisherigen Stand.
 
-Das Pixelbüro zeigt Sitzungen auf mehreren Stockwerken. Die Übersicht ist für 1600 × 900 und kleinere Laptopbildschirme mit 1366 oder 1280 Pixeln Breite ausgelegt. Die öffentliche Demo zeigt einen älteren Stand.
+Das Pixelbüro zeigt Sitzungen auf mehreren Stockwerken. Die Übersicht ist für 1600 × 900 und kleinere Laptopbildschirme mit 1366 oder 1280 Pixeln Breite ausgelegt.
 
 ## Anzeige lesen
 
@@ -14,7 +14,7 @@ Das Pixelbüro zeigt Sitzungen auf mehreren Stockwerken. Die Übersicht ist für
 
 Melden zwei Quellen dieselbe Sitzung auf demselben Gerät innerhalb einer Agentenfamilie, erscheint sie einmal. Ein frischer Befund hat Vorrang vor einem veralteten. Bei bestätigten Meldungen haben Freigaben und Fehler Vorrang. Bei gleicher Priorität entscheidet der jüngere Stand, danach die letzte gültige Aktivität. Bei Gleichstand entscheidet eine feste Sortierung. Zwei unterschiedliche Sitzungen im selben Projekt bleiben getrennt.
 
-Ruhende Einmalaufträge und Unteragenten bekommen keine eigene Figur. Sobald sie arbeiten, eine Freigabe brauchen oder einen Fehler melden, erscheinen sie wieder. Bei Platzmangel stehen weitere auswählbare Namen rechts.
+Ruhende Einmalaufträge und Unteragenten bekommen keine eigene Figur. Sobald sie arbeiten, eine Freigabe brauchen oder einen Fehler melden, erscheinen sie wieder. Bei Platzmangel zeigt die Liste rechts alle Sitzungen, deren Schild nicht mehr ins Bild passt. Wähle einen Eintrag per Klick oder mit **Tab** und **Enter**. Sobald alle Schilder wieder Platz haben, verschwindet die Liste automatisch.
 
 Die Auswahl betrifft nur die Anzeige. Ohne Sitzungskennung lassen sich verschiedene Dienste nicht sicher zusammenführen. Laufwege sind symbolisch und zeigen keinen Arbeitsfortschritt.
 
